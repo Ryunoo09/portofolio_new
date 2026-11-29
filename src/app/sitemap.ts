@@ -12,18 +12,17 @@ export const revalidate = 300;
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
-  const now = new Date();
 
+  // No lastModified: the data layer exposes no per-row timestamp, and stamping
+  // every request with `new Date()` teaches Google to distrust the whole field.
   return [
     {
       url: absoluteUrl("/"),
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 1,
     },
     ...projects.map((project) => ({
       url: absoluteUrl(`/projects/${project.slug}`),
-      lastModified: now,
       changeFrequency: "yearly" as const,
       // Below the homepage: these pages support the index, they do not replace it.
       priority: 0.7,

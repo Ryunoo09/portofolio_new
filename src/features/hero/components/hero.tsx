@@ -26,11 +26,15 @@ export function Hero({ profile, cv }: HeroProps) {
       <HeroEnter />
 
       <div className="hero-copy">
-        <p id="home-owner" className="hero-owner hero-rise text-fg-muted font-mono text-xs tracking-[0.16em]">
-          {profile.full_name}
-        </p>
-
         <Heading level="h1" className="hero-title mt-3">
+          {/* Name lives inside the h1: name queries rank on the heading, and
+              the mono style keeps the visual order unchanged. */}
+          <span
+            id="home-owner"
+            className="hero-owner hero-rise text-fg-muted mb-3 block font-mono text-xs tracking-[0.16em]"
+          >
+            {profile.full_name}
+          </span>
           <span id="home-title">
             <RevealWords text={profile.headline} />
           </span>

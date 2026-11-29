@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test("home renders server-side heading", async ({ page }) => {
   await page.goto("/");
 
-  // Step 16: the h1 is the targeted role (US-01), the name sits above it.
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  // Step 16: the h1 carries the name and the targeted role (US-01).
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Rakha Yuda Wicaksono");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Software Engineer & Backend Developer",
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(250, 250, 250)");
